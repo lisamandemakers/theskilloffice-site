@@ -613,8 +613,8 @@
     .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-size: clamp(17px, 1.7vw, 19px); letter-spacing: -0.02em; color: var(--aubergine); }
     .faq summary::-webkit-details-marker { display: none; }
     .faq summary::after { content: "+"; font-weight: 300; font-size: 24px; line-height: 1; transition: transform .25s ease; }
-    .faq details[open] summary::after { transform: rotate(45deg); }
-    .faq details p { font-size: var(--body); line-height: 1.6; max-width: 40em; padding: 0 0 20px; }
+    .faq details[open]:not(.closing) summary::after { transform: rotate(45deg); }
+    .faq details p { font-size: var(--body); line-height: 1.6; max-width: 40em; padding: 0 0 20px; overflow: hidden; }
     .faq details strong { font-weight: 500; }
     @media (max-width: 760px) {
       .gift-list { grid-template-columns: 1fr; }
@@ -1174,7 +1174,6 @@
     <section class="faq" id="faq">
       <div class="reviews-head">
         <h3>Good to know</h3>
-        <span class="caps">Questions &amp; answers</span>
       </div>
       <div class="faq-list">
         <details>
@@ -1381,6 +1380,29 @@
     });
 
   
+    // vragen: antwoord schuift zacht open en dicht (fade + hoogte)
+    document.querySelectorAll('.faq details').forEach((d) => {
+      const sum = d.querySelector('summary'), body = d.querySelector('p');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      let anim = null;
+      sum.addEventListener('click', (e) => {
+        e.preventDefault();
+        const wasClosing = d.classList.contains('closing');
+        if (anim) { anim.onfinish = null; anim.cancel(); }
+        d.classList.remove('closing');
+        const ease = 'cubic-bezier(.22, .9, .3, 1)';
+        if (!d.open || wasClosing) {
+          d.open = true;
+          const h = body.offsetHeight;
+          anim = body.animate([{ height: '0px', paddingBottom: '0px', opacity: 0, transform: 'translateY(-6px)' }, { height: h + 'px', paddingBottom: '20px', opacity: 1, transform: 'none' }], { duration: 420, easing: ease });
+        } else {
+          d.classList.add('closing');
+          anim = body.animate([{ height: body.offsetHeight + 'px', paddingBottom: '20px', opacity: 1 }, { height: '0px', paddingBottom: '0px', opacity: 0 }], { duration: 300, easing: ease });
+          anim.onfinish = () => { d.open = false; d.classList.remove('closing'); };
+        }
+      });
+    });
+
     // filtertabs: toon alleen de gekozen reeks
     (() => {
       const knoppen = document.querySelectorAll('.shelf-tabs button');
