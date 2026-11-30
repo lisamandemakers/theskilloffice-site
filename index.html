@@ -602,12 +602,6 @@
 
     /* ---------- Cadeau + vragen ---------- */
     .faq { padding: clamp(40px, 6vw, 72px) 0 clamp(48px, 7vw, 88px); border-top: 1px solid var(--rule); }
-    .gift-intro { font-size: var(--body); line-height: 1.6; max-width: 40em; margin-bottom: clamp(20px, 3vw, 28px); }
-    .gift-list { list-style: none; padding: 0; margin-bottom: clamp(36px, 5vw, 56px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(20px, 3vw, 40px); }
-    .gift-list li { display: flex; flex-direction: column; gap: 2px; padding: 12px 0; border-top: 1px solid var(--rule); font-size: var(--body); line-height: 1.45; }
-    .gift-list strong { font-weight: 500; color: var(--aubergine); }
-    .gift-list span { color: var(--muted); }
-    .faq .reviews-head .caps { white-space: nowrap; }
     .faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
     .me { margin: 0; }
     .me-photo { position: relative; container-type: inline-size; overflow: hidden; }
@@ -627,7 +621,6 @@
     .faq details p { font-size: var(--body); line-height: 1.6; max-width: 40em; padding: 0 0 20px; overflow: hidden; }
     .faq details strong { font-weight: 500; }
     @media (max-width: 760px) {
-      .gift-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .faq .reviews-head { align-items: flex-start; }
       .faq { grid-template-columns: 1fr; gap: 48px; }
     }
@@ -1163,7 +1156,7 @@
       </div>
     </section>
 
-    <!-- Cadeau + veelgestelde vragen in één blok (wens Lisa 30-11). Vragen: tekst komt uit seo/faq.json; na wijzigen `python seo/ld.py index.html seo/faq.json` draaien (vult ook de JSON-LD). -->
+    <!-- Veelgestelde vragen: tekst komt uit seo/faq.json; na wijzigen `python seo/ld.py index.html seo/faq.json` draaien (vult ook de JSON-LD). -->
     <section class="faq" id="faq">
       <!-- Hi, I'm Lisa: foto IMG_1191 (Documents/Persoonlijk/Foto's/Lisa), 4:5 in img/lisa-{560,1000}.jpg -->
       <figure class="me">
@@ -1176,19 +1169,9 @@
         </figcaption>
       </figure>
       <div class="faq-side">
-      <div class="reviews-head" id="gift">
-        <h3>An original gift, made for slow moments</h3>
-        <span class="caps">Under $15 · 5 x 8 inch</span>
+      <div class="reviews-head">
+        <h3>Good to know</h3>
       </div>
-      <p class="gift-intro">Looking for a gift that feels personal and a little unexpected? Every book pairs a puzzle with a cross-stitch pattern you draw with a pen, so it is a puzzle book and a cozy craft in one. Easy to wrap, easy to love.</p>
-      <ul class="gift-list">
-        <li><strong>Puzzle lovers</strong><span>Sudoku or word search, from easy to hard.</span></li>
-        <li><strong>Crafters</strong><span>All the joy of cross stitch, with just a pen.</span></li>
-        <li><strong>Your best friend</strong><span>A cute, thoughtful little surprise.</span></li>
-        <li><strong>Mom &amp; grandma</strong><span>A calm moment with a cup of tea.</span></li>
-        <li><strong>Stockings &amp; Secret Santa</strong><span>The Christmas Edition is made for it.</span></li>
-        <li><strong>Travel &amp; coffee breaks</strong><span>Fits in any bag.</span></li>
-      </ul>
       <div class="faq-list">
         <details>
           <summary>What is paper cross stitch?</summary>
