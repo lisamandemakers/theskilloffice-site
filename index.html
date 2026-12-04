@@ -264,7 +264,7 @@
           "name": "What is paper cross stitch?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Cross stitch you draw with a pen. Every pattern is printed as a little grid of faint dots, and you turn each dot into a tiny cross. No needle, thread or fabric needed: just a pen and a cozy moment."
+            "text": "Cross stitch you draw with a pen. Every pattern is printed as a little grid of faint dots, and you turn each dot into a tiny cross. No needle, thread or fabric needed: just a pen and a cozy moment. Read the little guide."
           }
         },
         {
@@ -401,6 +401,11 @@
     }
     nav span { opacity: 1; }
     nav { align-items: center; }
+    /* rechts in de balk: link naar de gids + Puzzle books (mobiel alleen de link) */
+    .nav-links { display: flex; gap: 28px; align-items: center; }
+    .nav-links a { text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 4px; transition: text-decoration-color .25s; }
+    .nav-links a:hover { text-decoration-color: currentColor; }
+    @media (max-width: 760px) { .nav-books { display: none; } .nav-links a { font-size: 10px; letter-spacing: .14em; } }
 
     /* logo: The Offline Office in Helvetica semibold, heel strak gespatieerd */
     .logo {
@@ -650,6 +655,8 @@
     }
     footer p { font-size: var(--body); max-width: 34ch; }
     footer a { color: inherit; text-underline-offset: 3px; }
+    footer p a, .faq-list p a { text-decoration: underline; text-underline-offset: 3px; }   /* links in lopende tekst herkenbaar */
+    .faq-list p a:hover, footer p a:hover { text-decoration-color: var(--blue); }
     footer .logo { font-size: 22px; color: #fff; }
 
     @media (max-width: 760px) {
@@ -956,7 +963,7 @@
     <div class="wrap">
       <nav class="caps">
         <span class="logo">The Offline Office<sup>©</sup></span>
-        <span>Puzzle books</span>
+        <span class="nav-links"><a href="/paper-cross-stitch/">What is paper cross stitch?</a><span class="nav-books">Puzzle books</span></span>
       </nav>
     </div>
   </header>
@@ -1180,7 +1187,7 @@
       <div class="faq-list">
         <details>
           <summary>What is paper cross stitch?</summary>
-          <p>Cross stitch you draw with a pen. Every pattern is printed as a little grid of faint dots, and you turn each dot into a tiny cross. No needle, thread or fabric needed: just a pen and a cozy moment.</p>
+          <p>Cross stitch you draw with a pen. Every pattern is printed as a little grid of faint dots, and you turn each dot into a tiny cross. No needle, thread or fabric needed: just a pen and a cozy moment. <a href="/paper-cross-stitch/">Read the little guide</a>.</p>
         </details>
         <details>
           <summary>What is inside the books?</summary>
@@ -1223,7 +1230,7 @@
   <footer>
     <div class="wrap">
       <span class="logo">The Offline Office<sup>©</sup></span>
-      <p>Designed and made by Lisa Mandemakers, a designer from the Netherlands who loves puzzles and doodling. Find us on <a href="https://www.instagram.com/theofflineoffice/" target="_blank" rel="noopener me">Instagram</a>, <a href="https://www.tiktok.com/@liiisamand" target="_blank" rel="noopener me">TikTok</a> and <a href="https://www.amazon.com/e/B0HQPJ874V" target="_blank" rel="noopener me">Amazon</a>.</p>
+      <p>Designed and made by Lisa Mandemakers, a designer from the Netherlands who loves puzzles and doodling. Find us on <a href="https://www.instagram.com/theofflineoffice/" target="_blank" rel="noopener me">Instagram</a>, <a href="https://www.tiktok.com/@liiisamand" target="_blank" rel="noopener me">TikTok</a> and <a href="https://www.amazon.com/e/B0HQPJ874V" target="_blank" rel="noopener me">Amazon</a>. New here? Read <a href="/paper-cross-stitch/">what paper cross stitch is</a>.</p>
       <span class="caps">© 2026 · <button class="cookie-link caps" type="button">Cookies</button></span>
     </div>
   </footer>
