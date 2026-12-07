@@ -613,6 +613,7 @@
     /* ---------- Cadeau + vragen ---------- */
     .faq { padding: clamp(40px, 6vw, 72px) 0 clamp(48px, 7vw, 88px); border-top: 1px solid var(--rule); }
     .faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+    .faq.zonder-me { grid-template-columns: 1fr; }
     .me { margin: 0; }
     .me-photo { position: relative; container-type: inline-size; overflow: hidden; }
     .me-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
@@ -1156,9 +1157,10 @@
     </section>
 
     <!-- Veelgestelde vragen: tekst komt uit seo/faq.json; na wijzigen `python seo/ld.py index.html seo/faq.json` draaien (vult ook de JSON-LD). -->
-    <section class="faq" id="faq">
+    <section class="faq zonder-me" id="faq">
       <!-- Hi, I'm Lisa: foto IMG_1191 (Documents/Persoonlijk/Foto's/Lisa), 4:5 in img/lisa-{560,1000}.jpg -->
-      <figure class="me">
+      <!-- tijdelijk verborgen (Lisa 07-12): terugzetten = hidden en class zonder-me weghalen -->
+      <figure class="me" hidden>
         <div class="me-photo">
           <img src="img/lisa-1000.jpg?v=2" srcset="img/lisa-560.jpg?v=2 560w, img/lisa-1000.jpg?v=2 1000w" sizes="(max-width: 760px) 100vw, 34vw" alt="Lisa Mandemakers, the designer behind Sudoku and Paper Cross Stitch, smiling at home in a black dress with puff sleeves" loading="lazy" width="1000" height="1250">
           <span class="hi">Hi, I'm Lisa</span>
