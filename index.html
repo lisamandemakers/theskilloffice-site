@@ -1231,8 +1231,10 @@
 
   <script>
     // mobiel: kopie van prijs + knop als vaste balk onderaan (link staat dus maar op één plek)
-    const bar = document.querySelector('.buy').cloneNode(true);
+    const bron = document.querySelector('.buy');
+    const bar = bron.cloneNode(true);
     bar.classList.add('buy-bar');
+    bar.dataset.book = bron.closest('.book').dataset.book;   // welk boek de balk verkoopt (voor buy_click)
     document.body.append(bar);
 
     // fotogalerij: rij 3x herhalen (lang genoeg voor brede schermen) en dan verdubbelen voor een naadloze loop
@@ -1369,13 +1371,20 @@
     });
     document.querySelector('.cookie-link').addEventListener('click', () => { cookieBox.hidden = false; });
 
-    // klik op een Amazon-knop = event "buy_click" met welk boek (en of het de vaste balk op mobiel was)
+    // klik op een Amazon-link = event "buy_click"
+    //   book:  boeknaam uit data-book (kaart of mobiele balk), anders 'Author page' (auteurspagina-links)
+    //   place: card | mobile bar | faq | footer | other
     document.addEventListener('click', (e) => {
       const a = e.target.closest('a[href*="amazon."]');
       if (!a || !window.gtag) return;
-      const kaart = a.closest('.book');
-      const boek = (kaart && kaart.dataset.book) || 'Sudoku Vol. 01';   // vaste balk op mobiel = Vol. 01
-      gtag('event', 'buy_click', { book: boek, place: a.closest('.buy-bar') ? 'mobile bar' : 'card', link_url: a.href });
+      const houder = a.closest('[data-book]');
+      const boek = houder ? houder.dataset.book : 'Author page';
+      const plek = a.closest('.buy-bar') ? 'mobile bar'
+                 : a.closest('.book') ? 'card'
+                 : a.closest('.faq') ? 'faq'
+                 : a.closest('footer') ? 'footer'
+                 : 'other';
+      gtag('event', 'buy_click', { book: boek, place: plek, link_url: a.href });
     });
 
   

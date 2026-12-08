@@ -243,19 +243,19 @@
 
       <h2>Start with one of the books</h2>
       <div class="books">
-        <a href="https://www.amazon.com/dp/B0HPKT8JLL" target="_blank" rel="noopener">
+        <a href="https://www.amazon.com/dp/B0HPKT8JLL" data-book="Sudoku Vol. 01" target="_blank" rel="noopener">
           <img src="../img/sudoku-and-paper-cross-stitch-vol1.jpg" alt="Sudoku and Paper Cross Stitch, Vol. 01" width="1200" height="1500" loading="lazy">
           <span>Sudoku and Paper Cross Stitch Vol. 01</span><small>Easy to medium</small>
         </a>
-        <a href="https://www.amazon.com/dp/B0HQ6LKMS4" target="_blank" rel="noopener">
+        <a href="https://www.amazon.com/dp/B0HQ6LKMS4" data-book="Sudoku Christmas Edition" target="_blank" rel="noopener">
           <img src="../img/sudoku-and-paper-cross-stitch-christmas.jpg" alt="Sudoku and Paper Cross Stitch, Christmas Edition" width="1200" height="1500" loading="lazy">
           <span>Christmas Edition</span><small>Easy to medium</small>
         </a>
-        <a href="https://www.amazon.com/dp/B0HSVT6LQ6" target="_blank" rel="noopener">
+        <a href="https://www.amazon.com/dp/B0HSVT6LQ6" data-book="Sudoku Vol. 02" target="_blank" rel="noopener">
           <img src="../img/sudoku-and-paper-cross-stitch-vol2.jpg" alt="Sudoku and Paper Cross Stitch, Vol. 02" width="1200" height="1500" loading="lazy">
           <span>Sudoku and Paper Cross Stitch Vol. 02</span><small>Medium to hard</small>
         </a>
-        <a href="https://www.amazon.com/dp/B0HSYPC6WF" target="_blank" rel="noopener">
+        <a href="https://www.amazon.com/dp/B0HSYPC6WF" data-book="Word Search Vol. 01" target="_blank" rel="noopener">
           <img src="../img/wordsearch-and-paper-cross-stitch-vol1.jpg" alt="Word Search and Paper Cross Stitch, Vol. 01" width="1200" height="1500" loading="lazy">
           <span>Word Search and Paper Cross Stitch Vol. 01</span><small>Easy to hard</small>
         </a>
@@ -295,11 +295,15 @@
     cookieBox.querySelector('.yes').addEventListener('click', () => { bewaar('ja'); cookieBox.hidden = true; laadGA(); });
     cookieBox.querySelector('.no').addEventListener('click', () => { bewaar('nee'); cookieBox.hidden = true; if (gaGeladen) location.reload(); });
     document.querySelector('.cookie-link').addEventListener('click', () => { cookieBox.hidden = false; });
-    // klik naar Amazon vanaf de gids = event "buy_click" (place: guide)
+    // klik naar Amazon vanaf de gids = event "buy_click"
+    //   book: zelfde namen als op de homepage (data-book), anders 'Author page'
+    //   place: guide (boekenrij) | footer | other
     document.addEventListener('click', (e) => {
       const a = e.target.closest('a[href*="amazon."]');
       if (!a || !window.gtag) return;
-      gtag('event', 'buy_click', { book: (a.querySelector('span') || a).textContent.trim(), place: 'guide', link_url: a.href });
+      const boek = a.dataset.book || 'Author page';
+      const plek = a.dataset.book ? 'guide' : a.closest('footer') ? 'footer' : 'other';
+      gtag('event', 'buy_click', { book: boek, place: plek, link_url: a.href });
     });
   </script>
 </body>
