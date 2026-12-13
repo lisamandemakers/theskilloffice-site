@@ -8,6 +8,11 @@
   <meta name="author" content="Lisa Mandemakers">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <link rel="alternate" type="text/plain" href="https://theofflineoffice.com/llms.txt" title="About this site for AI assistants">
+  <!-- Favicon 'gestitcht hartje' (13-12-2026), bron favicon/maak.py -->
+  <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" sizes="192x192" href="/img/icon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
   <meta name="theme-color" content="#2b1420">
   <link rel="canonical" href="https://theofflineoffice.com/">
   <!-- Preview bij delen (WhatsApp, iMessage, Instagram-DM, Pinterest) — 26-11-2026. Beeld: img/og-image.jpg (1200 x 630, de boekfoto's naast elkaar) -->
@@ -614,6 +619,10 @@
     .faq { padding: clamp(40px, 6vw, 72px) 0 clamp(48px, 7vw, 88px); border-top: 1px solid var(--rule); }
     .faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
     .faq.zonder-me { grid-template-columns: 1fr; }
+    @media (min-width: 761px) {   /* desktop: FAQ als blok in het midden (Lisa 13-12) */
+      .faq.zonder-me .faq-side { width: 100%; max-width: 820px; margin: 0 auto; }
+      .faq.zonder-me .reviews-head { justify-content: center; text-align: center; }
+    }
     .me { margin: 0; }
     .me-photo { position: relative; container-type: inline-size; overflow: hidden; }
     .me-photo img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
