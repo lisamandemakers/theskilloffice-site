@@ -337,6 +337,7 @@
     @font-face { font-family: "Jost"; font-weight: 300; src: url("fonts/Jost-Light.ttf") format("truetype"); font-display: swap; }
     @font-face { font-family: "Jost"; font-weight: 400; src: url("fonts/Jost-Regular.ttf") format("truetype"); font-display: swap; }
     @font-face { font-family: "Jost"; font-weight: 500; src: url("fonts/Jost-Medium.ttf") format("truetype"); font-display: swap; }
+    @font-face { font-family: "Instrument Serif"; src: url("fonts/InstrumentSerif.woff2") format("woff2"); font-display: swap; }
     @font-face { font-family: "Lisa Stitch"; src: url("fonts/LisaStitchV3Cross-Regular.ttf") format("truetype"); font-display: swap; }
 
     :root {
@@ -616,7 +617,7 @@
     .review .who { margin-top: auto; }
 
     /* ---------- Cadeau + vragen ---------- */
-    .faq { padding: clamp(40px, 6vw, 72px) 0 clamp(48px, 7vw, 88px); border-top: 1px solid var(--rule); }
+    .faq { padding: clamp(40px, 6vw, 72px) 0 clamp(48px, 7vw, 88px); }
     .faq { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
     .faq.zonder-me { grid-template-columns: 1fr; }
     @media (min-width: 761px) {   /* desktop: FAQ als blok in het midden (Lisa 13-12) */
@@ -942,8 +943,25 @@
   
 
     /* ---------- Seen on: creatorvideo's als stille loops (15-12-2026) ---------- */
-    .seen { padding: clamp(40px, 6vw, 72px) 0 clamp(48px, 7vw, 88px); border-top: 1px solid var(--rule); }
-    .seen .reviews-head .caps { color: var(--muted); }
+    .seen, .affiliate {
+      width: 100vw; margin-left: calc(50% - 50vw); background: var(--aubergine); color: var(--cream);
+      padding-left: max(24px, calc(50vw - 676px)); padding-right: max(24px, calc(50vw - 676px));
+    }
+    .clips-wrap { position: relative; }
+    .seen .reviews-head { align-items: center; }
+    .seen-side { display: flex; align-items: center; gap: 20px; }
+    .socials { display: flex; gap: 10px; }
+    .socials a {
+      display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%;
+      border: 1px solid rgba(241,236,228,.35); color: var(--cream); transition: background .25s, color .25s, border-color .25s;
+    }
+    .socials a:hover { background: var(--blue); border-color: var(--blue); color: var(--aubergine); }
+    .socials svg { width: 19px; height: 19px; }
+    .seen { position: relative; margin-top: clamp(40px, 6vw, 72px); padding-top: clamp(56px, 7vw, 88px); padding-bottom: clamp(32px, 4vw, 48px); }
+    .seen a, .affiliate a:not(.btn) { color: var(--cream); }
+    .seen .clip figcaption span, .seen .seen-note { color: #fff; }
+    .seen .clip figcaption a { text-decoration-color: rgba(241,236,228,.4); }
+    .seen .clip-vid { background: #3a1e2c; }
     .clips {
       display: grid; grid-auto-flow: column; grid-auto-columns: clamp(220px, 22vw, 290px);
       gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px;
@@ -957,21 +975,32 @@
     .clip figcaption { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; }
     .clip figcaption a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--rule); }
     .clip figcaption span { color: var(--muted); }
-    .seen .reviews-head { align-items: center; }
+        /* Seen by-sticker: lichtblauw met witte rand, rechts, half over de bovenkant van de slider (later echte sticker uit Weave) */
     .seen-tag {
-      flex: none; width: 112px; height: 112px; border-radius: 50%; background: var(--blue); color: var(--aubergine);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-      font-size: 10px; text-align: center; transform: rotate(-8deg); margin: 0;
+      position: absolute; z-index: 2; top: -58px; right: clamp(8px, 3vw, 40px);
+      width: 128px; height: 128px; transform: rotate(-8deg);
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,.28));
     }
-    .seen-tag b { font-weight: 400; font-size: 26px; letter-spacing: -0.02em; line-height: 1; text-transform: none; }
     .affiliate {
-      padding: clamp(48px, 7vw, 96px) 0; border-top: 1px solid var(--rule);
+      padding-top: clamp(32px, 5vw, 64px); padding-bottom: clamp(56px, 8vw, 96px);
       display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px;
     }
-    .affiliate .caps { color: var(--muted); margin: 0; }
+    .affiliate { position: relative; overflow: hidden; }
+    .affiliate > * { position: relative; z-index: 1; }
+    .affiliate::before {   /* vakjes zoals het kruissteekraster, vervagend naar boven */
+      content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        repeating-linear-gradient(to right, rgba(241,236,228,.13) 0 1px, transparent 1px 22px),
+        repeating-linear-gradient(to bottom, rgba(241,236,228,.13) 0 1px, transparent 1px 22px);
+      -webkit-mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.35) 55%, transparent 100%);
+              mask-image: linear-gradient(to top, #000 0%, rgba(0,0,0,.35) 55%, transparent 100%);
+    }
+    .affiliate .caps { color: #fff; margin: 0; }
+    .affiliate .btn { background: var(--cream); color: var(--aubergine); }
+    .affiliate .btn:hover { background: var(--blue); }
     .affiliate h3 { font-weight: 300; font-size: clamp(28px, 3.2vw, 38px); margin: 0; }
     .affiliate p:not(.caps) { max-width: 520px; margin: 0 0 8px; }
-    @media (max-width: 760px) { .seen-tag { width: 92px; height: 92px; } .seen-tag b { font-size: 21px; } .seen .reviews-head { flex-direction: row; justify-content: space-between; } }
+    @media (max-width: 760px) { .seen-tag { width: 92px; height: 92px; top: -40px; right: 4px; } .seen .reviews-head { flex-direction: row; align-items: center; flex-wrap: wrap; row-gap: 14px; } .seen-side { gap: 12px; } .seen { padding-left: 16px; padding-right: 16px; } }
     .seen-note { margin-top: 18px; font-size: 13px; color: var(--muted); }
     @media (max-width: 760px) {
       .clips { grid-auto-columns: 62vw; margin-right: -16px; padding-right: 16px; }
@@ -1168,8 +1197,15 @@
     <section class="seen" id="seen-on">
       <div class="reviews-head">
         <h3>Seen on TikTok</h3>
-        <p class="seen-tag caps"><span>Seen by</span><b>1.2M+</b><span>people</span></p>
+        <div class="seen-side">
+          <div class="socials">
+            <a href="https://www.instagram.com/theofflineoffice/" target="_blank" rel="noopener me" aria-label="The Offline Office on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a>
+            <a href="https://www.tiktok.com/@liiisamand" target="_blank" rel="noopener me" aria-label="Lisa on TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.1 1.6 3.7 3.9 3.9v2.9c-1.4 0-2.7-.4-3.9-1.1v6.1c0 3.2-2.5 5.7-5.7 5.7S5.2 18 5.2 14.8s2.6-5.6 5.9-5.5v3c-1.5-.2-2.9.9-2.9 2.5 0 1.4 1.2 2.6 2.6 2.6s2.7-1.1 2.7-2.7V3h3.1z"/></svg></a>
+          </div>
+        </div>
       </div>
+      <div class="clips-wrap">
+        <img class="seen-tag" src="img/seen-on/seen-by-sticker.png" alt="Seen by 1.3M people" width="128" height="128">
       <div class="clips">
         <figure class="clip">
           <a class="clip-vid" href="https://www.tiktok.com/@onesudokugirl/video/7709157777591029025" target="_blank" rel="noopener" aria-label="Watch @onesudokugirl's video on TikTok">
@@ -1208,7 +1244,16 @@
           <figcaption><a href="https://www.tiktok.com/@jessntnguyen" target="_blank" rel="noopener">@jessntnguyen</a><span>Vol. 01</span></figcaption>
         </figure>
       </div>
+      </div>
       <p class="seen-note">Thank you to every creator who shared the books 💜</p>
+    </section>
+
+    <!-- Affiliate / samenwerken (15-12-2026): mailto naar hello@theofflineoffice.com -->
+    <section class="affiliate" id="affiliate">
+      <p class="caps">Creators &amp; affiliates</p>
+      <h3>Want to share the books?</h3>
+      <p>Love cozy puzzles and making things by hand? We'd love to send you a book and work together. Send us a little email and tell us about you.</p>
+      <a class="btn" href="mailto:hello@theofflineoffice.com?subject=Affiliate%20%2F%20collab%20The%20Offline%20Office">hello@theofflineoffice.com</a>
     </section>
 
     <!-- VOORBEELD: nep-reviews om het ontwerp te beoordelen. Niet live zetten; vervangen door echte reviews van Amazon. -->
@@ -1288,14 +1333,6 @@
         </details>
       </div><!-- /faq -->
       </div>
-    </section>
-
-    <!-- Affiliate / samenwerken (15-12-2026): mailto naar hello@theofflineoffice.com -->
-    <section class="affiliate" id="affiliate">
-      <p class="caps">Creators &amp; affiliates</p>
-      <h3>Want to share the books?</h3>
-      <p>Love cozy puzzles and making things by hand? We'd love to send you a book and work together. Send us a little email and tell us about you.</p>
-      <a class="btn" href="mailto:hello@theofflineoffice.com?subject=Affiliate%20%2F%20collab%20The%20Offline%20Office">hello@theofflineoffice.com</a>
     </section>
 
     <!-- Fotogalerij: één rij sfeerbeelden die altijd doorloopt (script verdubbelt de rij voor een naadloze loop).
