@@ -961,6 +961,8 @@
       padding-left: max(24px, calc(50vw - 676px)); padding-right: max(24px, calc(50vw - 676px));
     }
     .clips-wrap { position: relative; }
+    /* 23-12: zolang er weinig clips zijn: rij zo breed als de clips, sticker op de hoek van de laatste */
+    @media (min-width: 761px) { .seen-tag { right: auto; left: calc(2 * clamp(220px, 22vw, 290px) + 14px - 72px); } }
     .seen .reviews-head { align-items: center; }
     .seen-side { display: flex; align-items: center; gap: 20px; }
     .socials { display: flex; gap: 10px; }
@@ -981,6 +983,7 @@
       scrollbar-width: none;
     }
     .clips::-webkit-scrollbar { display: none; }
+    .clip[hidden] { display: none; }
     .clip { margin: 0; scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; }
     .clip-vid { display: block; aspect-ratio: 9 / 16; overflow: hidden; background: var(--stage); }
     .clip-vid video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
@@ -1207,8 +1210,8 @@
     <!-- Seen on (15-12-2026): korte stille loops (6-9 s) uit creatorvideo's over Lisa's boeken, zelf gehost in img/seen-on/.
          Bron + knippunten: 07 Social/seen-on-videos/ (originelen niet in git). ALLEEN LIVE NA TOESTEMMING VAN DE CREATOR.
          Cijfers: 07 Social/seen-in-creator-posts-2026-12-15.md. -->
-    <!-- VERBORGEN 17-12-2026 (wens Lisa): weer tonen = hidden + style hieronder weghalen -->
-    <section class="seen" id="seen-on" hidden style="display:none">
+    <!-- 23-12-2026: weer zichtbaar. Alleen clips MET toestemming tonen; de rest staat op hidden (toestemming binnen = hidden weghalen). -->
+    <section class="seen" id="seen-on">
       <div class="reviews-head">
         <h3>Seen on TikTok</h3>
         <div class="seen-side">
@@ -1221,7 +1224,7 @@
       <div class="clips-wrap">
         <img class="seen-tag" src="img/seen-on/seen-by-sticker.png" alt="Seen by 1.3M people" width="128" height="128">
       <div class="clips">
-        <figure class="clip">
+        <figure class="clip" hidden><!-- nog geen toestemming -->
           <a class="clip-vid" href="https://www.tiktok.com/@onesudokugirl/video/7709157777591029025" target="_blank" rel="noopener" aria-label="Watch @onesudokugirl's video on TikTok">
             <video src="img/seen-on/onesudokugirl-1.mp4" poster="img/seen-on/onesudokugirl-1.jpg" autoplay muted loop playsinline preload="metadata"></video>
           </a>
@@ -1239,19 +1242,19 @@
           </a>
           <figcaption><a href="https://www.tiktok.com/@cozylizziehobbies" target="_blank" rel="noopener">@cozylizziehobbies</a><span>Vol. 01</span></figcaption>
         </figure>
-        <figure class="clip">
+        <figure class="clip" hidden><!-- nog geen toestemming -->
           <a class="clip-vid" href="https://www.tiktok.com/@kwan_reads/video/7711529776636316946" target="_blank" rel="noopener" aria-label="Watch @kwan_reads's video on TikTok">
             <video src="img/seen-on/kwan_reads.mp4" poster="img/seen-on/kwan_reads.jpg" autoplay muted loop playsinline preload="metadata"></video>
           </a>
           <figcaption><a href="https://www.tiktok.com/@kwan_reads" target="_blank" rel="noopener">@kwan_reads</a><span>Vol. 01</span></figcaption>
         </figure>
-        <figure class="clip">
+        <figure class="clip" hidden><!-- nog geen toestemming -->
           <a class="clip-vid" href="https://www.tiktok.com/@onesudokugirl/video/7712190359819783463" target="_blank" rel="noopener" aria-label="Watch @onesudokugirl's video on TikTok">
             <video src="img/seen-on/onesudokugirl-2.mp4" poster="img/seen-on/onesudokugirl-2.jpg" autoplay muted loop playsinline preload="metadata"></video>
           </a>
           <figcaption><a href="https://www.tiktok.com/@onesudokugirl" target="_blank" rel="noopener">@onesudokugirl</a><span>Vol. 01</span></figcaption>
         </figure>
-        <figure class="clip">
+        <figure class="clip" hidden><!-- nog geen toestemming -->
           <a class="clip-vid" href="https://www.tiktok.com/@jessntnguyen/video/7717743775224712478" target="_blank" rel="noopener" aria-label="Watch @jessntnguyen's video on TikTok">
             <video src="img/seen-on/jessntnguyen.mp4" poster="img/seen-on/jessntnguyen.jpg" autoplay muted loop playsinline preload="metadata"></video>
           </a>
