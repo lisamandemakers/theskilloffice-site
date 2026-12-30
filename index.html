@@ -644,6 +644,8 @@
     @media (max-width: 760px) {
       .faq .reviews-head { align-items: flex-start; }
       .faq { grid-template-columns: 1fr; gap: 48px; }
+      .faq details:last-child { border-bottom: 0; }   /* mobiel: geen lijn onder de FAQ (Lisa 30-12) */
+      .faq + .gallery { border-top: 0; }
     }
 
     .next {
